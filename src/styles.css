@@ -1,0 +1,149 @@
+:root {
+  --bg: #f5f7fa;
+  --text: #1a202c;
+  --muted: #5a6577;
+  --card: #ffffff;
+  --border: #d9dfe7;
+  --stable: #2f855a;
+  --observation: #b7791f;
+  --critical: #c53030;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+main {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 24px 16px 48px;
+}
+
+h1 {
+  margin-bottom: 4px;
+}
+
+.note,
+.count {
+  color: var(--muted);
+}
+
+.summary {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin: 16px 0;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-left-width: 6px;
+  border-radius: 8px;
+  padding: 12px 16px;
+  display: flex;
+  flex-direction: column;
+}
+
+.card.stable {
+  border-left-color: var(--stable);
+}
+.card.observation {
+  border-left-color: var(--observation);
+}
+.card.critical {
+  border-left-color: var(--critical);
+}
+
+.card .number {
+  font-size: 1.8rem;
+  font-weight: 700;
+}
+
+.card .label {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.filters {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 12px;
+}
+
+.filters label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+input,
+select {
+  font: inherit;
+  padding: 8px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--card);
+  color: var(--text);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+th,
+td {
+  text-align: left;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+th {
+  background: #eef1f6;
+  font-size: 0.85rem;
+}
+
+.badge {
+  font-weight: 600;
+  border-width: 2px;
+}
+.badge.stable {
+  border-color: var(--stable);
+  color: var(--stable);
+}
+.badge.observation {
+  border-color: var(--observation);
+  color: var(--observation);
+}
+.badge.critical {
+  border-color: var(--critical);
+  color: var(--critical);
+}
+
+.empty {
+  padding: 24px;
+  text-align: center;
+  color: var(--muted);
+}
+
+/* Phones: stack the filters and summary cards */
+@media (max-width: 600px) {
+  .filters,
+  .summary {
+    grid-template-columns: 1fr;
+  }
+}
